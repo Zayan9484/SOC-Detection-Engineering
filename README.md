@@ -266,3 +266,24 @@ A consolidated detection matrix is available here:
 This project was created for educational and defensive cybersecurity purposes.
 
 All attack simulations were performed inside an isolated virtual lab against systems owned and controlled by the author.
+
+
+## Limitations
+
+This lab validates a detection workflow, not production-ready detections. Results should be read with these limits in mind:
+
+- **Small, isolated environment.** One attacker VM (Kali), one Ubuntu endpoint and one Windows endpoint. Real networks have far more hosts, users and noise.
+- **Known attacks only.** I ran each attack myself and knew what to expect, so the tests confirm that rules fire on expected behaviour. They do not show how well the rules catch unknown or modified attacks.
+- **No false-positive measurement.** There was no realistic benign traffic or user activity in the lab, so false-positive rates were not measured. Some rules (for example, the ICMP alert) would likely be noisy in production.
+- **Lab-chosen thresholds.** Brute-force thresholds were set for this environment, not tuned on real data.
+- **No evasion or timing tests.** Each scenario was tested in its basic form. Slow scans, low-and-slow brute force and obfuscated PowerShell variants were not tested, and detection latency was not measured.
+- **Attribution can mislead.** One Windows login alert came from the local host rather than the attacking VM. Checking the source address changed the interpretation, which shows alerts need event-level review before conclusions are drawn.
+
+## Future Work
+
+1. **Measure false positives.** Run the rules against benign traffic (for example, a public dataset such as CIC-IDS2017) alongside the attacks, and report precision and recall for each rule.
+2. **Test evasion.** Try slow and fragmented scans, low-and-slow brute force and PowerShell obfuscation beyond `-EncodedCommand`, and record which rules break.
+3. **Measure detection latency.** Record the time from attack start to alert for each scenario.
+4. **ML-assisted alert triage.** Train a simple classifier on Wazuh alert features to rank alerts by likely importance, and compare it with rule severity levels.
+5. **Expand ATT&CK coverage.** Add scenarios for persistence, lateral movement and credential access.
+6. **Detection as code.** Version-control the rules and add automated tests that replay each attack and check that the expected alert fires.
